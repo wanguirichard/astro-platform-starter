@@ -1,0 +1,361 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Richard | Rick.Dev Portfolio</title>
+  <style>
+    /* BASIC RESET */
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    body {
+      font-family: Arial, sans-serif;
+      background: linear-gradient(135deg, #0f0f1a, #101426, #11102a);
+      color: #e8e8e8;
+      line-height: 1.6;
+    }
+    a { color: #8fb4ff; text-decoration: none; }
+    header {
+      position: sticky;
+      top: 0;
+      background: rgba(0,0,0,0.4);
+      backdrop-filter: blur(10px);
+      border-bottom: 1px solid rgba(255,255,255,0.1);
+      z-index: 50;
+      padding: 10px 20px;
+    }
+    nav ul {
+      list-style: none;
+      display: flex;
+      gap: 20px;
+    }
+    nav a {
+      padding: 5px 10px;
+      border-radius: 5px;
+    }
+    nav a:hover {
+      background: rgba(255,255,255,0.1);
+    }
+
+    .container {
+      width: 90%;
+      max-width: 1200px;
+      margin: auto;
+      padding: 40px 0;
+    }
+
+    section {
+      background: rgba(0,0,0,0.3);
+      border: 1px solid rgba(255,255,255,0.05);
+      padding: 25px;
+      border-radius: 14px;
+      margin-bottom: 60px;
+    }
+
+    /* HERO */
+    #profile-preview {
+      width: 140px;
+      height: 140px;
+      border-radius: 50%;
+      background: rgba(255,255,255,0.1);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      overflow: hidden;
+    }
+    #profile-preview img {
+      width: 100%; height: 100%; object-fit: cover;
+    }
+
+    /* SKILLS CHART */
+    #skillCanvas {
+      width: 100%;
+      height: 350px;
+      background: rgba(255,255,255,0.05);
+      border-radius: 10px;
+    }
+
+    /* PROJECTS */
+    .project-card {
+      background: rgba(255,255,255,0.05);
+      padding: 15px;
+      border-radius: 10px;
+      border: 1px solid rgba(255,255,255,0.05);
+      margin-bottom: 15px;
+    }
+
+    /* COMMENTS */
+    textarea, input {
+      width: 100%;
+      padding: 10px;
+      border-radius: 6px;
+      border: none;
+      outline: none;
+      background: rgba(255,255,255,0.08);
+      color: white;
+    }
+
+    button {
+      padding: 8px 16px;
+      border: none;
+      background: #4b6bff;
+      color: white;
+      border-radius: 6px;
+      cursor: pointer;
+    }
+    button:hover {
+      background: #3652e6;
+    }
+
+    .comment-box {
+      background: rgba(255,255,255,0.05);
+      padding: 12px;
+      border-radius: 8px;
+      margin-bottom: 10px;
+    }
+
+  </style>
+</head>
+<body>
+
+<header>
+  <div class="container" style="display:flex;justify-content:space-between;align-items:center;">
+    <h2>Rick.Dev</h2>
+    <nav>
+      <ul>
+        <li><a href="#home">Home</a></li>
+        <li><a href="#about">About</a></li>
+        <li><a href="#skills">Skills</a></li>
+        <li><a href="#projects">Projects</a></li>
+        <li><a href="#certificates">Certificates</a></li>
+        <li><a href="#testimonials">Testimonials</a></li>
+        <li><a href="#contact">Contact</a></li>
+        <li><button onclick="downloadResume()">Resume</button></li>
+      </ul>
+    </nav>
+  </div>
+</header>
+
+<div class="container">
+
+  <!-- HOME SECTION -->
+  <section id="home">
+    <h1 style="font-size:38px;font-weight:bold;">Hi — I'm Richard (Rick.Dev)</h1>
+    <p style="max-width:600px;margin-top:10px;">
+      A full‑stack developer with 5 years experience building modern, fast and interactive applications.
+      This HTML version includes dynamic skills, comments, rating and more.
+    </p>
+
+    <!-- Profile Upload -->
+    <div style="margin-top:30px;display:flex;align-items:center;gap:20px;">
+      <div id="profile-preview">
+        <img src="/images/profile.png" alt="Richard's Profile Photo"/>
+      </div>
+      <input type="file" accept="image/*" onchange="uploadProfile(event)" />
+    </div>
+
+    <div style="margin-top:30px;display:flex;gap:15px;">
+      <a href="#projects"><button>View Projects</button></a>
+      <button onclick="downloadResume()">Resume</button>
+    </div>
+
+    <h3 style="margin-top:30px;">Social Links</h3>
+    <div style="display:flex;gap:10px;margin-top:10px;">
+      <a href="https://wa.me/YOUR_NUMBER"><button>WhatsApp</button></a>
+      <a href="https://twitter.com/YOUR_HANDLE"><button>Twitter</button></a>
+      <a href="https://facebook.com/YOUR_PROFILE"><button>Facebook</button></a>
+      <a href="mailto:your@email.com"><button>Email</button></a>
+    </div>
+  </section>
+
+  <!-- ABOUT -->
+  <section id="about">
+    <h2>About</h2>
+    <p style="margin-top:10px;">I am a full‑stack developer proficient in frontend and backend technologies. I enjoy animations, UI engineering and building interactive tools.</p>
+  </section>
+
+  <!-- SKILLS -->
+  <section id="skills">
+    <h2>Skills</h2>
+    <p>Live skill chart (auto‑updates)</p>
+    <canvas id="skillCanvas"></canvas>
+  </section>
+
+  <!-- PROJECTS -->
+  <section id="projects">
+    <h2>Projects</h2>
+    <div id="projectList"></div>
+  </section>
+
+  <!-- CERTIFICATES -->
+  <section id="certificates">
+    <h2>Certificates</h2>
+    <div id="certificateList"></div>
+  </section>
+
+  <!-- TESTIMONIALS + RATING -->
+  <section id="testimonials">
+    <h2>Testimonials & Rating</h2>
+    <div style="margin-top:10px;display:flex;align-items:center;gap:10px;">
+      <span>Rate Richard:</span>
+      <div id="ratingStars"></div>
+      <button onclick="addTestimonial()">Add Testimonial</button>
+    </div>
+    <div id="testimonialList" style="margin-top:20px;"></div>
+  </section>
+
+  <!-- CONTACT -->
+  <section id="contact">
+    <h2>Contact</h2>
+    <p>You can interact, comment, or contact me through channels below.</p>
+
+    <h3 style="margin-top:20px;">Leave a Comment</h3>
+    <input id="commentName" placeholder="Your Name" />
+    <input id="commentEmail" placeholder="Your Email" style="margin-top:10px;" />
+    <textarea id="commentText" rows="4" placeholder="Write your comment..." style="margin-top:10px;"></textarea>
+    <button onclick="submitComment()" style="margin-top:10px;">Submit</button>
+
+    <h3 style="margin-top:30px;">Recent Comments</h3>
+    <div id="commentList" style="margin-top:10px;max-height:300px;overflow:auto;"></div>
+  </section>
+
+</div>
+
+<script>
+// ---------------------- PROFILE IMAGE ----------------------
+function uploadProfile(event) {
+  const file = event.target.files[0];
+  if (!file) return;
+  const imgURL = URL.createObjectURL(file);
+  document.getElementById('profile-preview').innerHTML = `<img src="${imgURL}"/>`;
+}
+
+// ---------------------- RESUME DOWNLOAD ----------------------
+function downloadResume() {
+  const link = document.createElement('a');
+  link.href = '/resume.pdf';
+  link.download = 'Richard_resume.pdf';
+  link.click();
+}
+
+// ---------------------- LIVE SKILLS GRAPH ----------------------
+const skillCanvas = document.getElementById('skillCanvas');
+const ctx = skillCanvas.getContext('2d');
+skillCanvas.width = skillCanvas.clientWidth;
+skillCanvas.height = skillCanvas.clientHeight;
+
+const skillList = ['React','Node','Python','Docker','GraphQL','CSS'];
+
+function drawSkills() {
+  ctx.clearRect(0,0,skillCanvas.width,skillCanvas.height);
+
+  for(let i=0;i<skillList.length;i++){
+    const value = Math.floor(40 + Math.random()*60);
+
+    ctx.fillStyle = 'rgba(120,160,255,0.4)';
+    ctx.fillRect(80*i + 20, skillCanvas.height - value, 40, value);
+
+    ctx.fillStyle = 'white';
+    ctx.fillText(skillList[i], 80*i + 20, skillCanvas.height - 5);
+  }
+}
+setInterval(drawSkills, 2000);
+
+// ---------------------- PROJECTS ----------------------
+const projects = [
+  {title:'SaaS Dashboard', desc:'Analytics dashboard with realtime charts', year:2024},
+  {title:'E-commerce Store', desc:'Full system with payments', year:2023},
+  {title:'Open Source Lib', desc:'Library used by developers', year:2022}
+];
+
+function loadProjects(){
+  const div = document.getElementById('projectList');
+  div.innerHTML = '';
+  projects.forEach(p => {
+    div.innerHTML += `
+      <div class="project-card">
+        <h3>${p.title}</h3>
+        <p>${p.desc}</p>
+        <small>${p.year}</small>
+      </div>`;
+  });
+}
+loadProjects();
+
+// ---------------------- CERTIFICATES ----------------------
+const certificates = [
+  {title:'Full-Stack Development', issuer:'Coursera', year:2022},
+  {title:'Cloud Architect', issuer:'AWS', year:2023}
+];
+
+function loadCertificates(){
+  const div = document.getElementById('certificateList');
+  certificates.forEach(c=>{
+    div.innerHTML += `
+      <div class="project-card">
+        <h3>${c.title}</h3>
+        <p>${c.issuer}</p>
+        <small>${c.year}</small>
+      </div>`;
+  });
+}
+loadCertificates();
+
+// ---------------------- RATING ----------------------
+let rating = 5;
+function renderRating(){
+  const div = document.getElementById('ratingStars');
+  div.innerHTML = '';
+  for(let i=1;i<=5;i++){
+    div.innerHTML += `<span onclick="setRating(${i})" style="cursor:pointer;color:${i<=rating?'gold':'#555'};font-size:22px;">★</span>`;
+  }
+}
+function setRating(v){ rating=v; renderRating(); }
+renderRating();
+
+// ---------------------- TESTIMONIALS ----------------------
+let testimonials = [
+  {who:'Client', quote:'Amazing developer!'},
+  {who:'Team Lead', quote:'Very reliable and skilled.'}
+];
+
+function loadTestimonials(){
+  const div = document.getElementById('testimonialList');
+  div.innerHTML='';
+  testimonials.forEach(t=>{
+    div.innerHTML += `<div class="comment-box">"${t.quote}"<br><small>- ${t.who}</small></div>`;
+  });
+}
+loadTestimonials();
+
+function addTestimonial(){
+  const quote = prompt('Enter testimonial:');
+  if(!quote) return;
+  const who = prompt('From who?') || 'Anonymous';
+  testimonials.unshift({who,quote});
+  loadTestimonials();
+}
+
+// ---------------------- COMMENTS ----------------------
+let comments = [];
+function submitComment(){
+  const name = document.getElementById('commentName').value;
+  const email = document.getElementById('commentEmail').value;
+  const text = document.getElementById('commentText').value;
+  if(!text) return;
+  comments.unshift({name,email,text,date:new Date().toLocaleString()});
+  renderComments();
+  document.getElementById('commentText').value='';
+}
+
+function renderComments(){
+  const div = document.getElementById('commentList');
+  div.innerHTML='';
+  comments.forEach(c=>{
+    div.innerHTML += `<div class="comment-box"><b>${c.name||'Anonymous'}</b> (${c.date})<br>${c.text}<br><small>${c.email||''}</small></div>`;
+  });
+}
+
+</script>
+
+</body>
+</html>
